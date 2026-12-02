@@ -1,0 +1,125 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  password_hash String
+  created_at    DateTime  @default(now())
+
+  workspaceMembers WorkspaceMember[]
+  workspaces       Workspace[]       @relation("WorkspaceOwner")
+}
+
+model Workspace {
+  id                     String    @id @default(uuid())
+  name                   String
+  owner_id               String
+  plan                   String    @default("free")
+  message_quota          Int       @default(100)
+  messages_used_this_month Int     @default(0)
+
+  owner                  User      @relation("WorkspaceOwner", fields: [owner_id], references: [id])
+  members                WorkspaceMember[]
+  bots                   Bot[]
+}
+
+model WorkspaceMember {
+  id           String    @id @default(uuid())
+  workspace_id String
+  user_id      String
+  role         String    @default("admin")
+
+  workspace    Workspace @relation(fields: [workspace_id], references: [id], onDelete: Cascade)
+  user         User      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@unique([workspace_id, user_id])
+}
+
+model Bot {
+  id               String    @id @default(uuid())
+  workspace_id     String
+  name             String
+  instructions     String    @default("")
+  welcome_message  String    @default("Hello! How can I help you today?")
+  theme_color      String    @default("#000000")
+  avatar_url       String?
+  business_hours_json String?
+  lead_capture     Boolean   @default(false)
+
+  workspace        Workspace @relation(fields: [workspace_id], references: [id], onDelete: Cascade)
+  sources          Source[]
+  sessions         ChatSession[]
+  leads            Lead[]
+  quick_prompts    QuickPrompt[]
+}
+
+model QuickPrompt {
+  id         String   @id @default(uuid())
+  bot_id     String
+  title      String
+  prompt     String
+  created_at DateTime @default(now())
+
+  bot        Bot      @relation(fields: [bot_id], references: [id], onDelete: Cascade)
+}
+
+model Lead {
+  id         String   @id @default(uuid())
+  bot_id     String
+  email      String
+  name       String?
+  created_at DateTime @default(now())
+
+  bot        Bot      @relation(fields: [bot_id], references: [id], onDelete: Cascade)
+}
+
+model Source {
+  id             String    @id @default(uuid())
+  bot_id         String
+  type           String    @default("pdf") // pdf | url | text
+  filename_or_url String
+  raw_text       String?
+  status         String    @default("ready") // processing | ready | failed
+  created_at     DateTime  @default(now())
+
+  bot            Bot       @relation(fields: [bot_id], references: [id], onDelete: Cascade)
+  chunks         Chunk[]
+}
+
+model Chunk {
+  id          String   @id @default(uuid())
+  source_id   String
+  content     String
+  embedding   String   // Stored as JSON stringified array of floats
+  token_count Int      @default(0)
+
+  source      Source   @relation(fields: [source_id], references: [id], onDelete: Cascade)
+}
+
+model ChatSession {
+  id         String   @id @default(uuid())
+  bot_id     String
+  status     String   @default("ai") // "ai" | "human"
+  created_at DateTime @default(now())
+
+  bot        Bot      @relation(fields: [bot_id], references: [id], onDelete: Cascade)
+  messages   Message[]
+}
+
+model Message {
+  id              String   @id @default(uuid())
+  session_id      String
+  sender          String   // "user" | "bot" | "human"
+  content         String
+  cited_chunk_ids String?  // JSON stringified array of chunk IDs
+  created_at      DateTime @default(now())
+
+  session         ChatSession @relation(fields: [session_id], references: [id], onDelete: Cascade)
+}

@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@theme {
+  --color-glass-light: rgba(255, 255, 255, 0.75);
+  --color-glass-dark: rgba(17, 25, 40, 0.75);
+  --color-glass-border-light: rgba(255, 255, 255, 0.4);
+  --color-glass-border-dark: rgba(255, 255, 255, 0.12);
+}
+
+@layer base {
+  body {
+    @apply antialiased text-gray-900 bg-gray-50 transition-colors duration-500;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  
+  html.dark body {
+    @apply text-gray-100 bg-gray-950;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-[var(--color-glass-light)] backdrop-blur-2xl border border-[var(--color-glass-border-light)] shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-3xl transition-all duration-300;
+  }
+  
+  html.dark .glass-panel {
+    @apply bg-[var(--color-glass-dark)] border-[var(--color-glass-border-dark)] shadow-[0_8px_32px_0_rgba(0,0,0,0.36)];
+  }
+
+  .animated-gradient-bg {
+    background: linear-gradient(-45deg, #f3e7e9, #e3eeff, #f3e7e9, #e3eeff);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+  }
+
+  html.dark .animated-gradient-bg {
+    background: linear-gradient(-45deg, #09090b, #18181b, #0f172a, #020617);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+  }
+
+  .gradient-text {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600;
+  }
+
+  html.dark .gradient-text {
+    @apply from-blue-400 to-indigo-400;
+  }
+
+  @keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+}
