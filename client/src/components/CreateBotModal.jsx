@@ -15,7 +15,7 @@ export default function CreateBotModal({ onClose, onCreated, token }) {
     setError('');
 
     try {
-      const res = await fetch('http://localhost:3001/api/bots', {
+      const res = await fetch('/api/bots', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

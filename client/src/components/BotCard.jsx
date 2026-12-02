@@ -12,7 +12,7 @@ export default function BotCard({ bot, onDelete, token }) {
     
     setIsDeleting(true);
     try {
-      const res = await fetch(`http://localhost:3001/api/bots/${bot.id}`, {
+      const res = await fetch(`/api/bots/${bot.id}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
       });

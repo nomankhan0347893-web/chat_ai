@@ -17,7 +17,7 @@ export default function InboxPage() {
 
   const fetchBots = async () => {
     try {
-      const res = await fetch('http://localhost:3001/api/bots', {
+      const res = await fetch('/api/bots', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (res.ok) {
@@ -34,7 +34,7 @@ export default function InboxPage() {
     try {
       let allSessions = [];
       for (const bot of botsList) {
-        const res = await fetch(`http://localhost:3001/api/bots/${bot.id}/sessions`, {
+        const res = await fetch(`/api/bots/${bot.id}/sessions`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         if (res.ok) {
@@ -56,7 +56,7 @@ export default function InboxPage() {
     if (selectedSession) {
       interval = setInterval(async () => {
         try {
-          const res = await fetch(`http://localhost:3001/api/sessions/${selectedSession.id}/messages`, {
+          const res = await fetch(`/api/sessions/${selectedSession.id}/messages`, {
             headers: { 'Authorization': `Bearer ${token}` }
           });
           if (res.ok) {
@@ -77,7 +77,7 @@ export default function InboxPage() {
     setReplyText('');
 
     try {
-      await fetch(`http://localhost:3001/api/sessions/${selectedSession.id}/reply`, {
+      await fetch(`/api/sessions/${selectedSession.id}/reply`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

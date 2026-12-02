@@ -285,7 +285,7 @@ const multer = require('multer');
 const pdf = require('pdf-parse');
 const { chunkText, generateEmbeddings, cosineSimilarity, genAI } = require('./utils/rag');
 
-const upload = multer({ dest: 'uploads/' });
+const upload = multer({ dest: process.env.VERCEL ? '/tmp/uploads/' : 'uploads/' });
 
 // 8. Sources: Upload & Ingest
 app.post('/api/bots/:id/sources', authenticateToken, upload.single('file'), async (req, res) => {

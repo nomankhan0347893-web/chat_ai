@@ -33,7 +33,7 @@ export default function BotDetailPage() {
 
   const fetchBot = async () => {
     try {
-      const res = await fetch(`http://localhost:3001/api/bots/${id}`, { headers: { 'Authorization': `Bearer ${token}` }});
+      const res = await fetch(`/api/bots/${id}`, { headers: { 'Authorization': `Bearer ${token}` }});
       if (res.ok) {
         const data = await res.json();
         setBot(data);
@@ -50,14 +50,14 @@ export default function BotDetailPage() {
 
   const fetchSources = async () => {
     try {
-      const res = await fetch(`http://localhost:3001/api/bots/${id}/sources`, { headers: { 'Authorization': `Bearer ${token}` }});
+      const res = await fetch(`/api/bots/${id}/sources`, { headers: { 'Authorization': `Bearer ${token}` }});
       if (res.ok) setSources(await res.json());
     } catch (err) {}
   };
 
   const fetchLeads = async () => {
     try {
-      const res = await fetch(`http://localhost:3001/api/bots/${id}/leads`, { headers: { 'Authorization': `Bearer ${token}` }});
+      const res = await fetch(`/api/bots/${id}/leads`, { headers: { 'Authorization': `Bearer ${token}` }});
       if (res.ok) setLeads(await res.json());
     } catch (err) {}
   };
@@ -67,7 +67,7 @@ export default function BotDetailPage() {
     setIsSaving(true);
     setSaveSuccess(false);
     try {
-      const res = await fetch(`http://localhost:3001/api/bots/${id}`, {
+      const res = await fetch(`/api/bots/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify(settingsForm)
@@ -90,7 +90,7 @@ export default function BotDetailPage() {
     const formData = new FormData();
     formData.append('file', file);
     try {
-      const res = await fetch(`http://localhost:3001/api/bots/${id}/sources`, {
+      const res = await fetch(`/api/bots/${id}/sources`, {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${token}` },
         body: formData
@@ -113,7 +113,7 @@ export default function BotDetailPage() {
     setInputMessage('');
     setIsChatting(true);
     try {
-      const res = await fetch(`http://localhost:3001/api/bots/${id}/chat`, {
+      const res = await fetch(`/api/bots/${id}/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: userMessage.content })
@@ -344,7 +344,7 @@ export default function BotDetailPage() {
                 <div className="bg-[#0d1117] border border-[#30363d] p-8 rounded-3xl font-mono text-sm overflow-x-auto shadow-2xl relative group">
                   <div className="absolute top-4 right-4 text-xs font-bold text-gray-500 uppercase tracking-widest">HTML snippet</div>
                   <pre className="text-[#c9d1d9] leading-relaxed mt-4">
-                    <span className="text-[#7ee787]">&lt;script&gt;</span>{`\n  window.`}<span className="text-[#79c0ff]">SupportGenieBotId</span>{` = `}<span className="text-[#a5d6ff]">"${id}"</span>{`;\n`}<span className="text-[#7ee787]">&lt;/script&gt;</span>{`\n`}<span className="text-[#7ee787]">&lt;script</span> <span className="text-[#79c0ff]">src</span>=<span className="text-[#a5d6ff]">"http://localhost:3001/widget.js"</span><span className="text-[#7ee787]">&gt;&lt;/script&gt;</span>
+                    <span className="text-[#7ee787]">&lt;script&gt;</span>{`\n  window.`}<span className="text-[#79c0ff]">SupportGenieBotId</span>{` = `}<span className="text-[#a5d6ff]">"${id}"</span>{`;\n`}<span className="text-[#7ee787]">&lt;/script&gt;</span>{`\n`}<span className="text-[#7ee787]">&lt;script</span> <span className="text-[#79c0ff]">src</span>=<span className="text-[#a5d6ff]">{`"${window.location.origin}/widget.js"`}</span><span className="text-[#7ee787]">&gt;&lt;/script&gt;</span>
                   </pre>
                 </div>
               </motion.div>

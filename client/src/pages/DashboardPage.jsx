@@ -28,7 +28,7 @@ export default function DashboardPage() {
 
   const fetchBots = async () => {
     try {
-      const res = await fetch('http://localhost:3001/api/bots', {
+      const res = await fetch('/api/bots', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (res.ok) {
@@ -44,7 +44,7 @@ export default function DashboardPage() {
 
   const fetchMetrics = async () => {
     try {
-      const res = await fetch('http://localhost:3001/api/metrics', {
+      const res = await fetch('/api/metrics', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (res.ok) {
